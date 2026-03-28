@@ -1,0 +1,26 @@
+{
+  "mcpServers": {
+    "github": {
+      "type": "http",
+      "url": "https://api.githubcopilot.com/mcp/",
+      "note": "GitHub MCP — requires GitHub Copilot or configure with personal access token"
+    },
+    "postgres": {
+      "command": "npx",
+      "args": ["-y", "@bytebase/dbhub", "--dsn", "${DATABASE_URL:-postgresql://localhost:5432/dev}"],
+      "env": {},
+      "note": "Database MCP — set DATABASE_URL in .env or settings.local.json"
+    },
+    "sentry": {
+      "type": "http",
+      "url": "https://mcp.sentry.dev/mcp",
+      "note": "Sentry error tracking MCP — requires Sentry account"
+    },
+    "playwright": {
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@latest"],
+      "env": {},
+      "note": "Playwright browser automation MCP"
+    }
+  }
+}

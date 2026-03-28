@@ -1,0 +1,11 @@
+#!/bin/sh
+MSG=$(cat "$1")
+PATTERN="^(feat|fix|docs|chore|refactor|test|perf|ci|build|style|revert)(\([a-zA-Z0-9_-]+\))?(!)?: .{1,72}$"
+FIRST_LINE=$(echo "$MSG" | head -n1)
+if ! echo "$FIRST_LINE" | grep -qE "$PATTERN"; then
+  echo "ERROR: Invalid commit message format."
+  echo "Expected: type(scope): description"
+  echo "Types: feat, fix, docs, chore, refactor, test, perf, ci, build, style, revert"
+  echo "Your message: $FIRST_LINE"
+  exit 1
+fi

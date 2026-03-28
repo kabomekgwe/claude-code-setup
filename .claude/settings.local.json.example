@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(your-custom-tool *)"
+    ]
+  },
+  "env": {
+    "DATABASE_URL": "postgresql://localhost:5432/your_db",
+    "REDIS_URL": "redis://localhost:6379",
+    "API_BASE_URL": "http://localhost:3000"
+  }
+}
