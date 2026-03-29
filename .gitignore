@@ -33,3 +33,6 @@ coverage/
 # Logs
 *.log
 npm-debug.log*
+
+# Feature checklist (local tracking)
+.feature-checklist.md

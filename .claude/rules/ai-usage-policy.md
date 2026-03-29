@@ -28,3 +28,23 @@
 ## Attribution
 - Include Co-Authored-By: Claude <noreply@anthropic.com> in commits
 - Note in PR description if significant portions were AI-generated
+
+## Feature Completion Enforcement
+
+### E2E Tests — Mandatory
+- Every feature that changes user-facing behavior MUST have E2E tests
+- Use `/e2e-test <description>` to generate them
+- E2E tests use Playwright with `data-testid` selectors
+- Test happy path AND at least one error path
+- PRs without E2E tests will be BLOCKED by the enforce-e2e-tests hook
+
+### Changelog — Mandatory
+- Every feature/fix MUST update CHANGELOG.md
+- Use `/changelog-add` to add entries quickly
+- Entries go under `## [Unreleased]` → appropriate section
+- Include ticket/PR reference in each entry
+
+### Verification
+- Run `/feature-done` before considering any feature complete
+- The feature-completion-check hook runs automatically when Claude finishes
+- All checks must pass before PR creation
